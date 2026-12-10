@@ -9,7 +9,7 @@ export const profile = {
   firstName: "Ayush",
   lastName: "Mahale",
   title: "Business Analyst | Product Development | Data Analytics",
-  roles: ["Business Analyst", "Product Thinker", "Technology Enthusiast"],
+  roles: ["Business Analyst", "Requirement Analyst", "Technology Enthusiast"],
   tagline:
     "Bridging business requirements and technology to create meaningful solutions.",
   intro:

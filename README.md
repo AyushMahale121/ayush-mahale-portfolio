@@ -195,7 +195,7 @@ Output is written to `dist/`. The current build produces:
 
 | File | Size | Gzip |
 |---|---|---|
-| `dist/index.html` | 3.68 kB | 1.37 kB |
+| `dist/index.html` | 3.68 kB | 1.38 kB |
 | `dist/assets/index-*.css` | 48.17 kB | 9.63 kB |
 | `dist/assets/index-*.js` | 364.57 kB | 111.26 kB |
 
