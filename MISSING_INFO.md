@@ -3,14 +3,14 @@
 Everything below is still outstanding or marked "being finalised" because it
 must come from Ayush. No contact detail or metric has been invented.
 
-## Required before publishing
+## Still to confirm
 
 | # | Item | Where it goes | Current state |
 |---|---|---|---|
-| 1 | **Final site URL** | `profile.js` → `siteUrl`; `public/robots.txt`; `public/sitemap.xml` | Placeholder `https://ayush-portfolio-ba.pages.dev` until Cloudflare Pages assigns the real URL. |
-| 2 | **Excel proficiency level** | `src/data/skills.js` → Data Analytics → Microsoft Excel | Currently `confirm` / "To confirm", exactly as requested. Change to `learning`, `developing` or `applied` once decided. |
+| 1 | **Excel proficiency level** | `src/data/skills.js` → Data Analytics → Microsoft Excel | Currently `confirm` / "To confirm", exactly as requested. Change to `learning`, `developing` or `applied` once decided. |
 
-**Supplied.** The CV is at `public/Ayush-Mahale-CV.pdf`. The verified email
+**Supplied.** The live site is https://ayush-portfolio-ba.pages.dev. The CV is at
+`public/Ayush-Mahale-CV.pdf`. The verified email
 `ayushmahale121@gmail.com`, phone `+91 9545764343`, LinkedIn profile
 `linkedin.com/in/ayushmahale2003` and GitHub account `github.com/AyushMahale121`
 are published in the contact section and footer. There are no remaining contact

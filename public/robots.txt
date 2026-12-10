@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Replace this hostname with the real Cloudflare Pages URL after deploying.
+# Production Cloudflare Pages sitemap.
 Sitemap: https://ayush-portfolio-ba.pages.dev/sitemap.xml

@@ -8,7 +8,7 @@ blue accents, glass details, restrained motion and a typographic layout
 inspired by Linear, Stripe and Vercel.
 
 > **Project folder:** `D:\AMVett AI\Ayush Portfolio BA`
-> **Live site:** not deployed yet. See the deployment steps below.
+> **Live site:** https://ayush-portfolio-ba.pages.dev
 
 ---
 
@@ -225,24 +225,23 @@ pushes do not need it again.
 
 ---
 
-## Deploy to Cloudflare Pages (free)
+## Cloudflare Pages deployment
 
-1. Sign in at <https://dash.cloudflare.com> and open **Workers & Pages**.
-2. Choose **Create → Pages → Connect to Git**.
-3. Authorise GitHub and select the portfolio repository.
-4. Set the project name (for example `ayush-portfolio-ba`).
-5. Use these build settings:
-   - **Framework preset:** Vite
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** leave blank
-6. Add an environment variable `NODE_VERSION` = `22` (Vite 8 requires Node
-   20.19+; this removes ambiguity on the build image).
-7. Choose **Save and Deploy**.
+**Live site:** https://ayush-portfolio-ba.pages.dev
 
-Cloudflare installs dependencies, builds the site and serves `dist/`. The first
-deployment gives a URL like `https://ayush-portfolio-ba.pages.dev`. Every push
-to `main` redeploys; other branches can produce preview URLs.
+The `ayush-portfolio-ba` Pages project is connected to
+`AyushMahale121/ayush-mahale-portfolio` and deploys the `main` branch. Every
+push to `main` starts a new build.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | `/` |
+| Node version | `NODE_VERSION=22` |
+
+The build produced React Router's static Vite output and deployed successfully
+with the portrait, CV, case-study routes and security headers.
 
 ### Why deep links work
 
@@ -257,17 +256,15 @@ the deployment fails validation. A broader `/* / 200` rule is also unsafe: it
 would intercept real JavaScript and CSS assets. `_headers` still adds
 `nosniff`, a referrer policy, a permissions policy and frame denial.
 
-### After the first deployment
+### Updating the live site
 
-1. Replace the placeholder hostname in `public/robots.txt` and
-   `public/sitemap.xml` with the real Pages URL (or a custom domain, if one is
-   already owned — do not buy one for this project).
-2. Update `siteUrl` in `src/data/profile.js`.
-3. Re-deploy and test `/work/amvett` directly in a new tab, not only by
-   client-side navigation.
+Commit and push to `main`. The Pages project rebuilds and promotes the new
+production deployment automatically. If a custom domain is added later, update
+`siteUrl` in `src/data/profile.js`, `public/robots.txt` and
+`public/sitemap.xml` together.
 
-No paid hosting, database or domain is required. A custom domain is optional;
-the free `*.pages.dev` address is sufficient.
+No paid hosting, database or domain is required. The free `*.pages.dev` address
+is the production URL.
 
 ---
 
@@ -293,9 +290,12 @@ The site was checked as follows before delivery:
 - Keyboard: skip link, nav toggle, dialog Escape/focus return and visible focus
   states.
 
-Not run: Lighthouse scoring, cross-browser testing beyond Chromium, real-device
-testing, and a deployed Cloudflare verification (deployment is intentionally
-left to Ayush).
+- Cloudflare Pages production deployment: verified live at
+  `https://ayush-portfolio-ba.pages.dev`, including the home page, all three
+  case-study deep links, portrait, CV, contact links and security headers.
+
+Not run: Lighthouse scoring, cross-browser testing beyond Chromium, and
+real-device testing.
 
 ---
 
