@@ -1,0 +1,3 @@
+# SPA fallback for Cloudflare Pages.
+# Without this, refreshing /work/amvett returns a 404.
+/*    /index.html    200
