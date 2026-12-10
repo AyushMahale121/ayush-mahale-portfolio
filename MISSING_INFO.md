@@ -7,14 +7,14 @@ must come from Ayush. No contact detail or metric has been invented.
 
 | # | Item | Where it goes | Current state |
 |---|---|---|---|
-| 1 | **GitHub profile URL** (full `https://…`) | `profile.js` → `contact.github` | Blank. The card and footer link show "Being finalised"; nothing is guessed. |
-| 2 | **Final site URL** | `profile.js` → `siteUrl`; `public/robots.txt`; `public/sitemap.xml` | Placeholder `https://ayush-portfolio-ba.pages.dev` until Cloudflare Pages assigns the real URL. |
-| 3 | **Excel proficiency level** | `src/data/skills.js` → Data Analytics → Microsoft Excel | Currently `confirm` / "To confirm", exactly as requested. Change to `learning`, `developing` or `applied` once decided. |
+| 1 | **Final site URL** | `profile.js` → `siteUrl`; `public/robots.txt`; `public/sitemap.xml` | Placeholder `https://ayush-portfolio-ba.pages.dev` until Cloudflare Pages assigns the real URL. |
+| 2 | **Excel proficiency level** | `src/data/skills.js` → Data Analytics → Microsoft Excel | Currently `confirm` / "To confirm", exactly as requested. Change to `learning`, `developing` or `applied` once decided. |
 
 **Supplied.** The CV is at `public/Ayush-Mahale-CV.pdf`. The verified email
-`ayushmahale121@gmail.com`, phone `+91 9545764343` and LinkedIn profile
-`linkedin.com/in/ayushmahale2003` are published in the contact section and
-footer. Replace the CV at the same path to update the download.
+`ayushmahale121@gmail.com`, phone `+91 9545764343`, LinkedIn profile
+`linkedin.com/in/ayushmahale2003` and GitHub account `github.com/AyushMahale121`
+are published in the contact section and footer. There are no remaining contact
+placeholders. Replace the CV at the same path to update the download.
 
 ## Decisions worth confirming
 

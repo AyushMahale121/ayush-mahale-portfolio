@@ -150,9 +150,8 @@ Ayush Portfolio BA/
 
 ## Editing content
 
-- **Personal details and contact links** — `src/data/profile.js`. Email, phone
-  and LinkedIn are filled with verified values; GitHub remains blank and renders
-  a "being finalised" state until an account is supplied.
+- **Personal details and contact links** — `src/data/profile.js`. Email, phone,
+  LinkedIn and GitHub are filled with verified values.
 - **Projects** — `src/data/projects.js` drives the cards and footer links.
 - **Skills** — `src/data/skills.js`. Levels are `applied`, `developing`,
   `learning` and `confirm`; avoid inventing percentages.
@@ -177,10 +176,9 @@ rather than presenting a broken link.
 
 ### Contact details
 
-The verified email, phone number and LinkedIn profile are published in the
-contact section and footer. GitHub is the only contact card still marked
-"Being finalised"; nothing is guessed or linked to an unconfirmed handle. See
-[MISSING_INFO.md](MISSING_INFO.md) for what remains.
+The verified email, phone number, LinkedIn profile and GitHub account are
+published in the contact section and footer. Every contact card is now an
+active, checked link. See [MISSING_INFO.md](MISSING_INFO.md) for what remains.
 
 ---
 
@@ -195,9 +193,9 @@ Output is written to `dist/`. The current build produces:
 
 | File | Size | Gzip |
 |---|---|---|
-| `dist/index.html` | 3.62 kB | 1.36 kB |
+| `dist/index.html` | 3.68 kB | 1.37 kB |
 | `dist/assets/index-*.css` | 48.14 kB | 9.61 kB |
-| `dist/assets/index-*.js` | 364.35 kB | 111.21 kB |
+| `dist/assets/index-*.js` | 364.38 kB | 111.22 kB |
 
 There are no build warnings. Vite copies the CV, `_redirects`, `_headers`,
 `robots.txt`, `sitemap.xml` and the favicon from `public/` into `dist/`.
@@ -261,8 +259,7 @@ Without it, refreshing `/work/amvett` would return a 404. `_headers` adds
    `public/sitemap.xml` with the real Pages URL (or a custom domain, if one is
    already owned — do not buy one for this project).
 2. Update `siteUrl` in `src/data/profile.js`.
-3. Add the verified contact details.
-4. Re-deploy and test `/work/amvett` directly in a new tab, not only by
+3. Re-deploy and test `/work/amvett` directly in a new tab, not only by
    client-side navigation.
 
 No paid hosting, database or domain is required. A custom domain is optional;
@@ -279,8 +276,8 @@ The site was checked as follows before delivery:
 - All four routes render and are reachable by direct URL.
 - Internal links, hero actions, project cards, nav, footer and 404 links were
   checked; no dead `href="#"` placeholders.
-- Verified email, phone and LinkedIn links resolve to `mailto:`, `tel:` and the
-  supplied profile URL; the five-card contact layout has no overflow at desktop
+- Verified email, phone, LinkedIn and GitHub links resolve to `mailto:`, `tel:`
+  and the supplied profile URLs; the contact layout has no overflow at desktop
   or mobile widths.
 - Responsive layouts inspected at mobile, tablet and desktop widths.
 - Browser console checked for errors on the home page and all case studies.
@@ -305,6 +302,6 @@ This project is intentionally restrained:
 - SQL and Power BI are labelled as currently learning.
 - UAT is labelled as planned and not executed.
 - Documentation placeholders are not linked to non-existent files.
-- Only supplied contact details are published; GitHub remains marked pending.
+- Only supplied contact details are published, with no invented handles.
 
 Keep those rules when updating the site.

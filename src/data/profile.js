@@ -1,13 +1,8 @@
 /**
  * Single source of truth for personal details.
  *
- * Only details supplied by Ayush are published. GitHub is still pending and is
- * rendered as a clearly-marked "being finalised" state rather than linked to a
- * guessed handle.
- *
- * To finish the public profile:
- *   1. Fill `contact.github` when the account is confirmed.
- *   2. Replace `siteUrl` with the real Cloudflare Pages URL.
+ * All visitor-facing contact details are supplied and verified. The only
+ * remaining placeholder is the final deployment URL.
  */
 export const profile = {
   name: "Ayush Mahale",
@@ -28,12 +23,12 @@ export const profile = {
   cvPath: "/Ayush-Mahale-CV.pdf",
   cvFileName: "Ayush-Mahale-CV.pdf",
 
-  // Verified, visitor-facing contact details. GitHub remains blank until supplied.
+  // Verified, visitor-facing contact details.
   contact: {
     email: "ayushmahale121@gmail.com",
     phone: "+91 9545764343",
     linkedin: "https://www.linkedin.com/in/ayushmahale2003",
-    github: "",
+    github: "https://github.com/AyushMahale121",
   },
 
   currently: {
