@@ -27,7 +27,14 @@ export default function Footer() {
           <div className="footer-brand">
             <Link to="/" className="brand" aria-label="Ayush Mahale — home">
               <span className="brand-mark" aria-hidden="true">
-                AM
+                <img
+                  src="/ayush-mahale.webp"
+                  alt=""
+                  width="38"
+                  height="38"
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span className="brand-copy">
                 <span className="brand-name">Ayush Mahale</span>

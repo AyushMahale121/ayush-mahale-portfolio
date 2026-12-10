@@ -27,9 +27,9 @@ placeholders. Replace the CV at the same path to update the download.
 - **Location disclosure** — the site says "Based in India" only. No city, phone
   number or full address is published. Confirm that is the intended level of
   detail.
-- **Photograph** — the design is deliberately typographic and uses no portrait.
-  A headshot is not required; if one is wanted, it should be added as a
-  designed element rather than dropped into the hero.
+- **Photograph** — the supplied portrait is used as the rounded brand mark in
+  the navbar and footer. Replace `public/ayush-mahale.webp` if a different image
+  is preferred.
 
 ## When the in-progress projects are finished
 

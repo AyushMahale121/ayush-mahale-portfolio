@@ -96,6 +96,7 @@ Cloudflare Pages' automatic SPA fallback. No `_redirects` catch-all is shipped.
 Ayush Portfolio BA/
 ├── public/
 │   ├── Ayush-Mahale-CV.pdf      # supplied CV, served by every Download CV button
+│   ├── ayush-mahale.webp        # supplied portrait used in the brand mark
 │   ├── _headers                 # Cloudflare security headers
 │   ├── favicon.svg              # AM monogram
 │   ├── robots.txt               # placeholder sitemap host
@@ -156,6 +157,8 @@ Ayush Portfolio BA/
   `learning` and `confirm`; avoid inventing percentages.
 - **Documentation** — `src/data/documents.js`. Add an `href` only when the file
   actually exists in `public/`.
+- **Portrait** — `public/ayush-mahale.webp` is the supplied avatar used in the
+  navbar and footer. Replacing it at the same path updates both marks.
 - **Case-study prose** — the three page components in `src/pages/`.
 - **Colours and spacing** — CSS custom properties at the top of
   `src/styles/base.css`.
@@ -193,11 +196,11 @@ Output is written to `dist/`. The current build produces:
 | File | Size | Gzip |
 |---|---|---|
 | `dist/index.html` | 3.68 kB | 1.37 kB |
-| `dist/assets/index-*.css` | 48.14 kB | 9.61 kB |
-| `dist/assets/index-*.js` | 364.38 kB | 111.22 kB |
+| `dist/assets/index-*.css` | 48.17 kB | 9.63 kB |
+| `dist/assets/index-*.js` | 364.57 kB | 111.26 kB |
 
-There are no build warnings. Vite copies the CV, `_headers`, `robots.txt`,
-`sitemap.xml` and the favicon from `public/` into `dist/`.
+There are no build warnings. Vite copies the CV, portrait, `_headers`,
+`robots.txt`, `sitemap.xml` and the favicon from `public/` into `dist/`.
 
 ---
 

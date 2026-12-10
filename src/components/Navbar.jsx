@@ -75,7 +75,13 @@ export default function Navbar() {
           onClick={() => setOpen(false)}
         >
           <span className="brand-mark" aria-hidden="true">
-            AM
+            <img
+              src="/ayush-mahale.webp"
+              alt=""
+              width="38"
+              height="38"
+              decoding="async"
+            />
           </span>
           <span className="brand-copy">
             <span className="brand-name">Ayush Mahale</span>
