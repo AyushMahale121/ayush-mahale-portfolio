@@ -33,8 +33,8 @@ inspired by Linear, Stripe and Vercel.
 - **SEO and accessibility foundations** — per-route titles and descriptions,
   JSON-LD Person data, semantic landmarks, skip link, focus styles, reduced
   motion support, sitemap and robots.
-- **Cloudflare Pages ready** — SPA redirects, security headers and a documented
-  GitHub → Pages workflow on the free tier.
+- **Cloudflare Pages ready** — automatic SPA fallback, security headers and a
+  documented GitHub → Pages workflow on the free tier.
 
 ---
 
@@ -85,8 +85,8 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 | `/work/user-acceptance-testing` | UAT (in progress) |
 | anything else | Designed 404 page |
 
-Deep links work in development via Vite and in production via
-`public/_redirects`.
+Deep links work in development via Vite's SPA fallback and in production via
+Cloudflare Pages' automatic SPA fallback. No `_redirects` catch-all is shipped.
 
 ---
 
@@ -97,7 +97,6 @@ Ayush Portfolio BA/
 ├── public/
 │   ├── Ayush-Mahale-CV.pdf      # supplied CV, served by every Download CV button
 │   ├── _headers                 # Cloudflare security headers
-│   ├── _redirects               # SPA fallback for deep links
 │   ├── favicon.svg              # AM monogram
 │   ├── robots.txt               # placeholder sitemap host
 │   └── sitemap.xml              # placeholder production URLs
@@ -197,8 +196,8 @@ Output is written to `dist/`. The current build produces:
 | `dist/assets/index-*.css` | 48.14 kB | 9.61 kB |
 | `dist/assets/index-*.js` | 364.38 kB | 111.22 kB |
 
-There are no build warnings. Vite copies the CV, `_redirects`, `_headers`,
-`robots.txt`, `sitemap.xml` and the favicon from `public/` into `dist/`.
+There are no build warnings. Vite copies the CV, `_headers`, `robots.txt`,
+`sitemap.xml` and the favicon from `public/` into `dist/`.
 
 ---
 
@@ -244,13 +243,15 @@ to `main` redeploys; other branches can produce preview URLs.
 
 ### Why deep links work
 
-`public/_redirects` contains:
+Cloudflare Pages automatically serves the root `index.html` for unmatched paths
+when the build contains no top-level `404.html`. This project's 404 is a React
+route, not a physical file, so direct requests such as `/work/amvett` receive
+the SPA shell and React Router renders the correct page.
 
-```text
-/*    /index.html    200
-```
-
-Without it, refreshing `/work/amvett` would return a 404. `_headers` adds
+Do **not** add a `_redirects` catch-all such as `/* /index.html 200`. Cloudflare
+normalises `/index.html` back to `/`, so its loop detector rejects that rule and
+the deployment fails validation. A broader `/* / 200` rule is also unsafe: it
+would intercept real JavaScript and CSS assets. `_headers` still adds
 `nosniff`, a referrer policy, a permissions policy and frame denial.
 
 ### After the first deployment
@@ -284,6 +285,8 @@ The site was checked as follows before delivery:
 - Supplied CV verified in the production build: the server returns
   `application/pdf`, and the Download CV button opens the file rather than the
   fallback dialog. The fallback was separately verified with the file removed.
+- Cloudflare redirect validation conflict removed: `dist/` has no `_redirects`
+  and no top-level `404.html`, so Pages' automatic SPA fallback applies.
 - Keyboard: skip link, nav toggle, dialog Escape/focus return and visible focus
   states.
 
