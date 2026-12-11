@@ -1,0 +1,139 @@
+// ============================================================
+// Recruitment Analytics - SQL & Power BI
+// recruitment_measures.dax
+// Power BI measures for recruitment-data-synthetic.csv
+// Table name assumed: Applications
+// ============================================================
+
+// ------------------------------------------------------------
+// Date table
+// ------------------------------------------------------------
+DimDate =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Month Number", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Month Year", FORMAT ( [Date], "MMM YYYY" ),
+    "Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+)
+
+// Relationship: DimDate[Date] 1 -> * Applications[application_date]
+
+// ------------------------------------------------------------
+// Core KPI measures
+// ------------------------------------------------------------
+Total Applications =
+COUNTROWS ( Applications )
+
+Screened Candidates =
+CALCULATE (
+    [Total Applications],
+    Applications[screening_status] = "Passed"
+)
+
+Shortlisted Candidates =
+CALCULATE (
+    [Total Applications],
+    Applications[shortlisting_status] = "Shortlisted"
+)
+
+Interviewed Candidates =
+CALCULATE (
+    [Total Applications],
+    Applications[interview_status] = "Interviewed"
+)
+
+Hired Candidates =
+CALCULATE (
+    [Total Applications],
+    Applications[hiring_status] = "Hired"
+)
+
+Hiring Conversion Rate =
+DIVIDE ( [Hired Candidates], [Total Applications] )
+
+Average Time to Hire =
+AVERAGE ( Applications[time_to_hire_days] )
+
+// ------------------------------------------------------------
+// Funnel conversion measures
+// ------------------------------------------------------------
+Screening Pass Rate =
+DIVIDE ( [Screened Candidates], [Total Applications] )
+
+Shortlist Rate =
+DIVIDE ( [Shortlisted Candidates], [Total Applications] )
+
+Interview Rate =
+DIVIDE ( [Interviewed Candidates], [Shortlisted Candidates] )
+
+Offer Rate =
+DIVIDE ( [Hired Candidates], [Interviewed Candidates] )
+
+Applications per Hire =
+DIVIDE ( [Total Applications], [Hired Candidates] )
+
+// ------------------------------------------------------------
+// Time measures
+// ------------------------------------------------------------
+Latest Application Date =
+MAX ( Applications[application_date] )
+
+Earliest Application Date =
+MIN ( Applications[application_date] )
+
+// ------------------------------------------------------------
+// Disconnected funnel table
+// ------------------------------------------------------------
+Funnel Stage =
+DATATABLE (
+    "Stage", STRING,
+    "Sort Order", INTEGER,
+    {
+        { "Applications", 1 },
+        { "Screened", 2 },
+        { "Shortlisted", 3 },
+        { "Interviewed", 4 },
+        { "Hired", 5 }
+    }
+)
+
+Funnel Value =
+SWITCH (
+    SELECTEDVALUE ( 'Funnel Stage'[Stage] ),
+    "Applications", [Total Applications],
+    "Screened", [Screened Candidates],
+    "Shortlisted", [Shortlisted Candidates],
+    "Interviewed", [Interviewed Candidates],
+    "Hired", [Hired Candidates],
+    BLANK ()
+)
+
+// ------------------------------------------------------------
+// Optional source measures
+// ------------------------------------------------------------
+Source Hire Rate =
+DIVIDE (
+    [Hired Candidates],
+    [Total Applications]
+)
+
+Source Applications =
+[Total Applications]
+
+Source Hires =
+[Hired Candidates]
+
+// ------------------------------------------------------------
+// Formatting notes
+// ------------------------------------------------------------
+// Total Applications: whole number
+// Screened / Shortlisted / Interviewed / Hired: whole number
+// Hiring Conversion Rate: percentage, 1 decimal
+// Screening Pass Rate: percentage, 1 decimal
+// Shortlist Rate: percentage, 1 decimal
+// Interview Rate: percentage, 1 decimal
+// Offer Rate: percentage, 1 decimal
+// Average Time to Hire: decimal number, 1 decimal, suffix " days"
+// Applications per Hire: decimal number, 1 decimal

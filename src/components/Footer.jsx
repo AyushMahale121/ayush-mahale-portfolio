@@ -67,6 +67,9 @@ export default function Footer() {
             <Link to="/work/icy" className="footer-link">
               ICY
             </Link>
+            <Link to="/work/recruitment-analytics" className="footer-link">
+              Recruitment Analytics
+            </Link>
           </div>
 
           <div className="footer-col">

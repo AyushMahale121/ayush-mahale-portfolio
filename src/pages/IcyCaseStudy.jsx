@@ -135,8 +135,6 @@ export default function IcyCaseStudy() {
       <div className="case-body">
         <div className="container">
           <div className="case-layout">
-            <CaseToc sections={sections} />
-
             <div className="case-content">
               <CaseSection id="overview" number="01" title="Project overview">
                 <p>
@@ -426,6 +424,8 @@ id="lessons"
                 </CaseDisclaimer>
               </CaseSection>
             </div>
+
+            <CaseToc sections={sections} />
           </div>
         </div>
       </div>

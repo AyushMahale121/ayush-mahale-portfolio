@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
+  BarChart3,
   Bot,
   Check,
   ScanSearch,
@@ -13,6 +14,7 @@ import { projects } from "../data/projects";
 const icons = {
   screening: ScanSearch,
   ai: Bot,
+  analytics: BarChart3,
 };
 
 export default function Projects() {
@@ -23,8 +25,8 @@ export default function Projects() {
           <SectionHeading
             index="02"
             eyebrow="Selected work"
-            title="Two projects, documented honestly."
-            description="Two independently built software products. AMVett is the flagship case study; ICY shows requirements thinking and AI product development. Each card links to a detailed case study with requirements, workflow and validation detail."
+            title="Three projects, documented honestly."
+            description="Two independently built software products and one analytics project. AMVett is the flagship case study; ICY shows AI product development; Recruitment Analytics shows SQL, dashboard design and business insight writing. Each card links to a detailed project page."
           />
         </Reveal>
 

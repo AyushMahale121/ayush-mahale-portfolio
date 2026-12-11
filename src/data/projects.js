@@ -1,5 +1,5 @@
 /**
- * The two featured projects.
+ * The three featured projects.
  */
 export const projects = [
   {
@@ -75,6 +75,42 @@ export const projects = [
     accent: "ai",
     image: "/projects/icy/main.webp",
     imageAlt: "ICY desktop interface with project sidebar, task workspace and model status.",
+  },
+  {
+    slug: "recruitment-analytics",
+    number: "03",
+    title: "Recruitment Analytics",
+    heroTitle: "Recruitment Analytics – SQL & Power BI",
+    badge: "BUSINESS ANALYTICS / DATA ANALYTICS",
+    fullTitle: "Recruitment Analytics – SQL & Power BI",
+    kicker: "Recruitment analytics - SQL and Power BI project",
+    status: { label: "SQL + prototype complete", tone: "progress" },
+    summary:
+      "A beginner-friendly analytics project built on 240 synthetic recruitment applications. SQL answers eight hiring questions, while an interactive dashboard prototype and Power BI specification show how the results could be monitored.",
+    role: "Data analysis, SQL query design and dashboard specification",
+    timeline: "Independent learning project",
+    tools: ["SQL", "SQLite", "Power BI", "DAX", "CSV"],
+    features: [
+      "Recruitment funnel",
+      "Source performance",
+      "Hiring by role",
+      "Time-to-hire analysis",
+      "Data quality checks",
+      "Business insights",
+    ],
+    competencies: [
+      "SQL analysis",
+      "Data cleaning",
+      "KPI design",
+      "Dashboard planning",
+      "Data storytelling",
+      "Business recommendations",
+    ],
+    path: "/work/recruitment-analytics",
+    accent: "analytics",
+    image: "/projects/recruitment-analytics/dashboard-card.png",
+    imageAlt:
+      "Recruitment analytics dashboard prototype with KPI cards, funnel, source bars and monthly trend.",
   },
 ];
 

@@ -16,14 +16,19 @@ inspired by Linear, Stripe and Vercel.
 
 - **Complete single-page home** — hero, about, three featured projects, skills,
   documentation library and contact.
-- **Three full case studies** with their own URLs, sticky contents navigation
+- **Three full project pages** with their own URLs, sticky contents navigation
   and prev/next project links.
 - **AMVett case study** with all twelve requested sections: business problem,
   objectives, target users, stakeholder analysis, functional and non-functional
   requirements, As-Is / To-Be workflows, user stories, acceptance criteria,
   solution overview, testing approach and lessons learned.
+- **Recruitment Analytics project** with a 240-row synthetic dataset, seven SQL
+  files, an interactive dashboard prototype, Power BI model and DAX, an
+  implementation guide and a sample insights report. The page states clearly
+  that the Power BI report is not built.
 - **Honest status system** — AMVett is "Built & evolving"; Recruitment Analytics
-  and UAT are clearly "In progress"; documentation is "Planned". No fabricated
+  and UAT are clearly "In progress". Six AMVett business-analysis documents are
+  published as PDF and Markdown; UAT remains an unexecuted template. No fabricated
   metrics, test results, customer numbers or employment history.
 - **CV download wired to the supplied PDF** — the button checks the asset and
   downloads it. If the file is ever removed, an honest dialog replaces the link
@@ -82,6 +87,7 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 | `/` | Home with all six sections |
 | `/work/amvett` | AMVett case study |
 | `/work/icy` | ICY case study |
+| `/work/recruitment-analytics` | Recruitment Analytics – SQL & Power BI project |
 | anything else | Designed 404 page |
 
 Deep links work in development via Vite's SPA fallback and in production via
@@ -98,6 +104,8 @@ Ayush Portfolio BA/
 │   ├── ayush-mahale.webp        # supplied portrait used in the brand mark
 │   ├── _headers                 # Cloudflare security headers
 │   ├── favicon.svg              # AM monogram
+│   ├── documents/amvett/        # six BA documents, PDFs and process SVGs
+│   ├── projects/recruitment-analytics/ # dataset, SQL, dashboard and guides
 │   ├── robots.txt               # placeholder sitemap host
 │   └── sitemap.xml              # placeholder production URLs
 ├── src/
@@ -123,6 +131,7 @@ Ayush Portfolio BA/
 │   │   ├── Home.jsx
 │   │   ├── AmvettCaseStudy.jsx
 │   │   ├── IcyCaseStudy.jsx
+│   │   ├── RecruitmentAnalyticsCaseStudy.jsx
 │   │   └── NotFound.jsx
 │   ├── sections/
 │   │   ├── Hero.jsx
@@ -151,10 +160,13 @@ Ayush Portfolio BA/
 - **Personal details and contact links** — `src/data/profile.js`. Email, phone,
   LinkedIn and GitHub are filled with verified values.
 - **Projects** — `src/data/projects.js` drives the cards and footer links.
+  Add a project only when its route and downloadable files exist.
 - **Skills** — `src/data/skills.js`. Levels are `applied`, `developing`,
   `learning` and `confirm`; avoid inventing percentages.
-- **Documentation** — `src/data/documents.js`. Add an `href` only when the file
-  actually exists in `public/`.
+- **Documentation** — `src/data/documents.js`. The six AMVett business-analysis
+  entries each carry a real `pdf` and `md` path, a page count and a status.
+  Technical documents use `href`. Add a link only when the file exists in
+  `public/`.
 - **Portrait** — `public/ayush-mahale.webp` is the supplied avatar used in the
   navbar and footer. Replacing it at the same path updates both marks.
 - **Case-study prose** — the three page components in `src/pages/`.

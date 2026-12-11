@@ -6,6 +6,7 @@ import {
   Info,
 } from "lucide-react";
 import StatusBadge from "./StatusBadge";
+import { projects } from "../data/projects";
 
 export function CaseHero({ project, summary, meta = [] }) {
   return (
@@ -21,10 +22,12 @@ export function CaseHero({ project, summary, meta = [] }) {
 
         <div className="case-status-row">
           <StatusBadge tone={project.status.tone} label={project.status.label} />
-          <span className="case-index">Project {project.number} / 02</span>
+          <span className="case-index">
+            Project {project.number} / {String(projects.length).padStart(2, "0")}
+          </span>
         </div>
 
-        <h1>{project.title}</h1>
+        <h1>{project.heroTitle || project.title}</h1>
         <p className="case-sub">{summary}</p>
 
         <dl className="case-meta">

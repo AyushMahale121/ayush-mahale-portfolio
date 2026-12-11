@@ -11,7 +11,7 @@ export default function Home() {
     title:
       "Ayush Mahale — Business Analyst | Product Development | Data Analytics",
     description:
-      "Portfolio of Ayush Mahale, an aspiring Business Analyst targeting Dubai. Requirements analysis, workflow design and independent product development — with AMVett, an independently built recruitment platform, and ICY, a local AI engineering assistant.",
+      "Portfolio of Ayush Mahale, an aspiring Business Analyst targeting Dubai. Requirements analysis, workflow design and independent product development — with AMVett, an independently built recruitment platform, ICY, a local AI engineering assistant, and a Recruitment Analytics project using SQL and Power BI design.",
   });
 
   return (

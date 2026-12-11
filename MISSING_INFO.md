@@ -8,6 +8,8 @@ must come from Ayush. No contact detail or metric has been invented.
 | # | Item | Where it goes | Current state |
 |---|---|---|---|
 | 1 | **Excel proficiency level** | `src/data/skills.js` → Data Analytics → Microsoft Excel | Currently `confirm` / "To confirm", exactly as requested. Change to `learning`, `developing` or `applied` once decided. |
+| 2 | **UAT execution evidence** | `public/documents/amvett/06-AMVett-UAT-Test-Plan-and-Test-Cases.md` → actual result and status columns | All 30 cases are `Not Run` and every actual-result field is blank. Do not mark a case passed until it has been executed. |
+| 3 | **Power BI Desktop report** | `public/projects/recruitment-analytics/` and `/work/recruitment-analytics` | Only an HTML prototype and specification exist. Build and test the `.pbix`, then replace the prototype link if a real report is published. |
 
 **Supplied.** The live site is https://ayush-portfolio-ba.pages.dev. The CV is at
 `public/Ayush-Mahale-CV.pdf`. The verified email
@@ -35,10 +37,16 @@ placeholders. Replace the CV at the same path to update the download.
 
 - **ICY documentation** (`src/pages/IcyCaseStudy.jsx`): add real product,
   architecture and workflow documents when they are written.
-- **AMVett analysis artefacts** (`src/data/documents.js`): replace planned
-  cards with real BRD, FRD, stakeholder analysis, user stories, process flows
-  and UAT documents only when those PDFs exist. Do not link to a file that is
-  not in `public/`.
+- **Recruitment Analytics Power BI report**: the dataset, SQL and HTML prototype
+  are real, but no `.pbix` exists. Follow
+  `public/projects/recruitment-analytics/power-bi-implementation-guide.md`.
+  Do not describe the project as a completed Power BI dashboard until the
+  report is built, checked and saved.
+- **AMVett business-analysis documents** (`src/data/documents.js`): the BRD,
+  FRD, stakeholder analysis, user stories, process analysis and UAT plan are
+  published in `public/documents/amvett/`. The stakeholder and process documents
+  are desk-based drafts; the UAT plan is a template because no test has been
+  executed. Update statuses only when the evidence exists.
 - **Project card statuses** (`src/data/projects.js`): change the labels and
   tones only when the underlying work is genuinely complete.
 
