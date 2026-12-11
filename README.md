@@ -81,8 +81,7 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 |---|---|
 | `/` | Home with all six sections |
 | `/work/amvett` | AMVett case study |
-| `/work/recruitment-analytics` | Recruitment Analytics (in progress) |
-| `/work/user-acceptance-testing` | UAT (in progress) |
+| `/work/icy` | ICY case study |
 | anything else | Designed 404 page |
 
 Deep links work in development via Vite's SPA fallback and in production via
@@ -123,8 +122,7 @@ Ayush Portfolio BA/
 │   ├── pages/
 │   │   ├── Home.jsx
 │   │   ├── AmvettCaseStudy.jsx
-│   │   ├── AnalyticsCaseStudy.jsx
-│   │   ├── UatCaseStudy.jsx
+│   │   ├── IcyCaseStudy.jsx
 │   │   └── NotFound.jsx
 │   ├── sections/
 │   │   ├── Hero.jsx
@@ -196,8 +194,8 @@ Output is written to `dist/`. The current build produces:
 | File | Size | Gzip |
 |---|---|---|
 | `dist/index.html` | 3.68 kB | 1.38 kB |
-| `dist/assets/index-*.css` | 48.17 kB | 9.63 kB |
-| `dist/assets/index-*.js` | 364.57 kB | 111.26 kB |
+| `dist/assets/index-*.css` | 49.62 kB | 9.87 kB |
+| `dist/assets/index-*.js` | 351.40 kB | 108.29 kB |
 
 There are no build warnings. Vite copies the CV, portrait, `_headers`,
 `robots.txt`, `sitemap.xml` and the favicon from `public/` into `dist/`.

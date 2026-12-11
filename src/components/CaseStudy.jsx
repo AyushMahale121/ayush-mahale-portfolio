@@ -21,7 +21,7 @@ export function CaseHero({ project, summary, meta = [] }) {
 
         <div className="case-status-row">
           <StatusBadge tone={project.status.tone} label={project.status.label} />
-          <span className="case-index">Project {project.number} / 03</span>
+          <span className="case-index">Project {project.number} / 02</span>
         </div>
 
         <h1>{project.title}</h1>
@@ -177,6 +177,26 @@ export function Gherkin({ title, steps }) {
         ))}
       </div>
     </div>
+  );
+}
+
+export function CaseShot({ src, alt, caption, frame = true }) {
+  return (
+    <figure className="case-shot">
+      {frame ? (
+        <div className="shot-frame">
+          <div className="shot-bar" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <img src={src} alt={alt} loading="lazy" />
+        </div>
+      ) : (
+        <img src={src} alt={alt} loading="lazy" />
+      )}
+      {caption && <figcaption className="case-shot-caption">{caption}</figcaption>}
+    </figure>
   );
 }
 

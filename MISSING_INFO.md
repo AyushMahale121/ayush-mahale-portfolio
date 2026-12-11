@@ -31,18 +31,14 @@ placeholders. Replace the CV at the same path to update the download.
   the navbar and footer. Replace `public/ayush-mahale.webp` if a different image
   is preferred.
 
-## When the in-progress projects are finished
+## When more artefacts are added
 
-- **Recruitment Analytics** (`src/pages/AnalyticsCaseStudy.jsx`): replace the
-  "In progress" badges and warning callouts only after the SQL analysis and
-  Power BI dashboard exist. Add the SQL file, data dictionary, dashboard
-  screenshots and real findings. Keep the data period and limitations visible.
-- **UAT** (`src/pages/UatCaseStudy.jsx`): update only after tests are executed.
-  Replace planned scenarios with actual outcomes, attach the execution report
-  and sign-off, and remove the "not executed" banner.
-- **Documentation library** (`src/data/documents.js`): each placeholder gains a
-  real `href` and a "Published" status when its PDF exists. Do not link to a
-  file that is not in `public/`.
+- **ICY documentation** (`src/pages/IcyCaseStudy.jsx`): add real product,
+  architecture and workflow documents when they are written.
+- **AMVett analysis artefacts** (`src/data/documents.js`): replace planned
+  cards with real BRD, FRD, stakeholder analysis, user stories, process flows
+  and UAT documents only when those PDFs exist. Do not link to a file that is
+  not in `public/`.
 - **Project card statuses** (`src/data/projects.js`): change the labels and
   tones only when the underlying work is genuinely complete.
 

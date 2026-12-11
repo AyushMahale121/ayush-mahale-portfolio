@@ -35,7 +35,21 @@ export default function Documentation() {
               </div>
               <div className="doc-meta">
                 <span className="doc-format">{document.format}</span>
-                <StatusBadge tone="planned" label="Planned" dot={false} />
+                <StatusBadge
+                  tone={document.status === "published" ? "live" : "planned"}
+                  label={document.status === "published" ? "Published" : "Planned"}
+                  dot={false}
+                />
+                {document.href && (
+                  <a
+                    className="doc-link"
+                    href={document.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View <ArrowUpRight aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </Reveal>
           ))}
@@ -44,12 +58,17 @@ export default function Documentation() {
         <Reveal className="docs-note" delay={100}>
           <Info aria-hidden="true" />
           <p>
-            <strong>No document is downloadable yet.</strong> The AMVett case
-            study is the working analysis available today; this library fills in
-            as each artefact is completed.{" "}
+            <strong>Seven AMVett technical documents are published.</strong>{" "}
+            Business-analysis artefacts that are not complete yet stay marked as
+            planned, including ICY documentation.{" "}
             <Link to="/work/amvett" className="text-link">
-              Read the case study <ArrowUpRight aria-hidden="true" />
+              Read the AMVett case study <ArrowUpRight aria-hidden="true" />
             </Link>
+            {" or "}
+            <Link to="/work/icy" className="text-link">
+              read the ICY case study <ArrowUpRight aria-hidden="true" />
+            </Link>
+            .
           </p>
         </Reveal>
       </div>

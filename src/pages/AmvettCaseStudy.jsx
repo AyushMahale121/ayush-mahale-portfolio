@@ -15,6 +15,7 @@ import {
   CaseFooterNav,
   CaseHero,
   CaseSection,
+  CaseShot,
   CaseToc,
   DataTable,
   FlowCompare,
@@ -37,6 +38,7 @@ const sections = [
   { id: "user-stories", label: "User stories" },
   { id: "acceptance-criteria", label: "Acceptance criteria" },
   { id: "solution", label: "Solution overview" },
+  { id: "screens", label: "Product screens" },
   { id: "testing", label: "Testing approach" },
   { id: "lessons", label: "Lessons learned" },
   { id: "demonstrates", label: "What this demonstrates" },
@@ -579,7 +581,40 @@ export default function AmvettCaseStudy() {
                 </p>
               </CaseSection>
 
-              <CaseSection id="testing" number="11" title="Testing approach">
+              <CaseSection id="screens" number="11" title="Product screens">
+                <p>
+                  Screens from the running AMVett application. They show the
+                  dashboard, job list, job detail, candidate record and system
+                  settings. Captions describe what each screen demonstrates.
+                </p>
+                <CaseShot
+                  src="/projects/amvett/dashboard.webp"
+                  alt="AMVett dashboard with active job, candidate and pipeline counts."
+                  caption="Dashboard: active jobs, candidate totals, shortlisted and rejected counts, plus pipeline stage counts."
+                />
+                <CaseShot
+                  src="/projects/amvett/jobs.webp"
+                  alt="AMVett jobs list with status, candidate counts and average scores."
+                  caption="Jobs: open roles with candidate counts, shortlisted counts and average screening scores."
+                />
+                <CaseShot
+                  src="/projects/amvett/job-detail.webp"
+                  alt="AMVett job detail with analysis, required and preferred skills."
+                  caption="Job detail: role analysis and required and preferred skills used for screening."
+                />
+                <CaseShot
+                  src="/projects/amvett/candidate-detail.webp"
+                  alt="AMVett candidate profile with extracted details and skills."
+                  caption="Candidate record: extracted experience, education, skills, companies and projects."
+                />
+                <CaseShot
+                  src="/projects/amvett/settings-system.webp"
+                  alt="AMVett system settings with backup and application mode."
+                  caption="System settings: local backup, restore and single-PC or office-network mode."
+                />
+              </CaseSection>
+
+              <CaseSection id="testing" number="12" title="Testing approach">
                 <p>
                   Testing was approached from requirements down, so that each
                   check could be traced back to something the product promised
@@ -636,7 +671,7 @@ export default function AmvettCaseStudy() {
                 </Callout>
               </CaseSection>
 
-              <CaseSection id="lessons" number="12" title="Lessons learned">
+              <CaseSection id="lessons" number="13" title="Lessons learned">
                 <div className="lesson-list">
                   <article className="lesson">
                     <span className="lesson-num">01</span>
@@ -699,7 +734,7 @@ export default function AmvettCaseStudy() {
 
               <CaseSection
                 id="demonstrates"
-                number="13"
+                number="14"
                 title="What this case study demonstrates"
               >
                 <p>

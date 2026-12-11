@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
-  ChartNoAxesCombined,
+  Bot,
   Check,
-  ClipboardCheck,
   ScanSearch,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
@@ -13,8 +12,7 @@ import { projects } from "../data/projects";
 
 const icons = {
   screening: ScanSearch,
-  analytics: ChartNoAxesCombined,
-  testing: ClipboardCheck,
+  ai: Bot,
 };
 
 export default function Projects() {
@@ -25,8 +23,8 @@ export default function Projects() {
           <SectionHeading
             index="02"
             eyebrow="Selected work"
-            title="Three projects, documented honestly."
-            description="One independently built product that is live and evolving, plus two projects deliberately marked in progress. The status label is part of the work — nothing here is presented as finished before it is."
+            title="Two projects, documented honestly."
+            description="Two independently built software products. AMVett is the flagship case study; ICY shows requirements thinking and AI product development. Each card links to a detailed case study with requirements, workflow and validation detail."
           />
         </Reveal>
 
@@ -41,64 +39,133 @@ export default function Projects() {
                 className={`project-card ${isWide ? "project-card--wide" : ""}`}
                 delay={index * 80}
               >
-                <div className={isWide ? "project-wide-inner" : "project-body"}>
-                  <div className="project-copy">
-                    <div className="project-top">
-                      <div className="project-top-meta">
-                        <span className="project-num">
-                          Project {project.number}
+                {isWide ? (
+                  <div className="project-wide-inner">
+                    <div className="project-copy">
+                      <div className="project-top">
+                        <div className="project-top-meta">
+                          <span className="project-num">
+                            Project {project.number}
+                          </span>
+                          <span className="project-badge">{project.badge}</span>
+                          <StatusBadge
+                            tone={project.status.tone}
+                            label={project.status.label}
+                          />
+                        </div>
+                        <span className="project-icon" aria-hidden="true">
+                          <Icon />
                         </span>
-                        <StatusBadge
-                          tone={project.status.tone}
-                          label={project.status.label}
-                        />
                       </div>
-                      <span className="project-icon" aria-hidden="true">
-                        <Icon />
-                      </span>
-                    </div>
 
-                    <h3>{project.title}</h3>
-                    <p className="project-kicker">{project.kicker}</p>
-                    <p className="project-desc">{project.summary}</p>
+                      <h3>{project.title}</h3>
+                      <p className="project-kicker">{project.kicker}</p>
+                      <p className="project-desc">{project.summary}</p>
 
-                    <ul className="project-tags" aria-label="Competencies">
-                      {project.competencies.slice(0, 4).map((tag) => (
-                        <li key={tag} className="tag-chip">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="project-foot">
-                      <Link
-                        to={project.path}
-                        className="project-link"
-                        aria-label={`Read the ${project.title} case study`}
-                      >
-                        Read case study <ArrowUpRight aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  {isWide && (
-                    <div className="project-modules">
-                      <p className="project-modules-label">Inside the product</p>
-                      <ul>
-                        {project.features.slice(0, 6).map((feature) => (
-                          <li key={feature} className="project-module">
-                            <Check aria-hidden="true" />
-                            {feature}
+                      <ul className="project-tags" aria-label="Competencies">
+                        {project.competencies.slice(0, 4).map((tag) => (
+                          <li key={tag} className="tag-chip">
+                            {tag}
                           </li>
                         ))}
                       </ul>
-                      <p className="project-modules-note">
-                        Plus licensing, local deployment and customer-controlled
-                        data.
-                      </p>
+
+                      <ul className="project-tools" aria-label="Tools and technologies">
+                        {project.tools.map((tool) => (
+                          <li key={tool} className="project-tool">
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="project-foot">
+                        <Link
+                          to={project.path}
+                          className="project-link"
+                          aria-label={`Read the ${project.title} case study`}
+                        >
+                          View case study <ArrowUpRight aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
-                  )}
-                </div>
+
+                    <div className="project-side">
+                      <img
+                        className="project-shot"
+                        src={project.image}
+                        alt={project.imageAlt}
+                        loading="lazy"
+                      />
+                      <div className="project-modules">
+                        <p className="project-modules-label">Inside the product</p>
+                        <ul>
+                          {project.features.slice(0, 6).map((feature) => (
+                            <li key={feature} className="project-module">
+                              <Check aria-hidden="true" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="project-body">
+                    <img
+                      className="project-shot project-shot--card"
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                    />
+                    <div className="project-copy">
+                      <div className="project-top">
+                        <div className="project-top-meta">
+                          <span className="project-num">
+                            Project {project.number}
+                          </span>
+                          <span className="project-badge">{project.badge}</span>
+                          <StatusBadge
+                            tone={project.status.tone}
+                            label={project.status.label}
+                          />
+                        </div>
+                        <span className="project-icon" aria-hidden="true">
+                          <Icon />
+                        </span>
+                      </div>
+
+                      <h3>{project.title}</h3>
+                      <p className="project-kicker">{project.kicker}</p>
+                      <p className="project-desc">{project.summary}</p>
+
+                      <ul className="project-tags" aria-label="Business Analyst skills demonstrated">
+                        {project.competencies.slice(0, 4).map((tag) => (
+                          <li key={tag} className="tag-chip">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul className="project-tools" aria-label="Tools and technologies">
+                        {project.tools.map((tool) => (
+                          <li key={tool} className="project-tool">
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="project-foot">
+                        <Link
+                          to={project.path}
+                          className="project-link"
+                          aria-label={`Read the ${project.title} case study`}
+                        >
+                          View case study <ArrowUpRight aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </Reveal>
             );
           })}

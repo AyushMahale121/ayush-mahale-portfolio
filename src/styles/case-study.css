@@ -1064,3 +1064,51 @@ table.data {
     font-size: 9.5px;
   }
 }
+
+/* =========================================================
+   Case study screenshots
+   ========================================================= */
+
+.case-shot {
+  margin: 0;
+}
+
+.shot-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.95);
+}
+
+.shot-bar {
+  display: flex;
+  gap: 7px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.shot-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-shot-caption {
+  margin-top: 10px;
+  color: var(--muted-2);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.case-shot + .case-shot {
+  margin-top: 22px;
+}

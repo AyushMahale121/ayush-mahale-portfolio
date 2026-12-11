@@ -3,8 +3,7 @@ import Layout from "./components/Layout";
 import { CvProvider } from "./components/Cv";
 import Home from "./pages/Home";
 import AmvettCaseStudy from "./pages/AmvettCaseStudy";
-import AnalyticsCaseStudy from "./pages/AnalyticsCaseStudy";
-import UatCaseStudy from "./pages/UatCaseStudy";
+import IcyCaseStudy from "./pages/IcyCaseStudy";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -15,14 +14,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="work/amvett" element={<AmvettCaseStudy />} />
-            <Route
-              path="work/recruitment-analytics"
-              element={<AnalyticsCaseStudy />}
-            />
-            <Route
-              path="work/user-acceptance-testing"
-              element={<UatCaseStudy />}
-            />
+            <Route path="work/icy" element={<IcyCaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
