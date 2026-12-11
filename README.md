@@ -195,7 +195,7 @@ Output is written to `dist/`. The current build produces:
 |---|---|---|
 | `dist/index.html` | 3.68 kB | 1.38 kB |
 | `dist/assets/index-*.css` | 49.62 kB | 9.87 kB |
-| `dist/assets/index-*.js` | 351.40 kB | 108.29 kB |
+| `dist/assets/index-*.js` | 355.18 kB | 108.97 kB |
 
 There are no build warnings. Vite copies the CV, portrait, `_headers`,
 `robots.txt`, `sitemap.xml` and the favicon from `public/` into `dist/`.
