@@ -84,10 +84,10 @@ export const projects = [
     badge: "BUSINESS ANALYTICS / DATA ANALYTICS",
     fullTitle: "Recruitment Analytics – SQL & Power BI",
     kicker: "Recruitment analytics - SQL and Power BI project",
-    status: { label: "SQL + prototype complete", tone: "progress" },
+    status: { label: "Complete · SQL, dashboard & Power BI", tone: "live" },
     summary:
-      "A beginner-friendly analytics project built on 240 synthetic recruitment applications. SQL answers eight hiring questions, while an interactive dashboard prototype and Power BI specification show how the results could be monitored.",
-    role: "Data analysis, SQL query design and dashboard specification",
+      "A beginner-friendly analytics project built on 240 synthetic recruitment applications. SQL answers eight hiring questions, and a finished Power BI report with four KPI cards and two charts shows the results.",
+    role: "Data analysis, SQL query design, dashboard build and Power BI report",
     timeline: "Independent learning project",
     tools: ["SQL", "SQLite", "Power BI", "DAX", "CSV"],
     features: [

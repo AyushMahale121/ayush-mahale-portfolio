@@ -99,18 +99,15 @@ const manualComplete = [
   "Seven dashboard-ready SQL views",
   "Interactive HTML dashboard prototype",
   "Data model, DAX measures and step-by-step Power BI guide",
+  "Power BI report (.pbix) with four KPI cards and two charts",
   "Sample business insights report with limitations",
 ];
 
 const manualRemaining = [
-  "Install Power BI Desktop.",
-  "Load recruitment-data-synthetic.csv and set the data types.",
-  "Create DimDate, mark it as a date table and build the relationship.",
-  "Add the DAX measures and build the seven cards.",
-  "Build the funnel, source, role, status, trend and time visuals.",
-  "Test all slicers against the SQL KPI values.",
-  "Save the .pbix and capture a final Power BI screenshot.",
-  "Publish only if a shareable report is wanted.",
+  "Publish the report to the Power BI service if a shareable link is wanted.",
+  "Refresh the .pbix when a new data extract arrives.",
+  "Add vacancy, cost and offer tables for a deeper model.",
+  "Add shortlist and interview dates to explain the funnel drop-off.",
 ];
 
 export default function RecruitmentAnalyticsCaseStudy() {
@@ -124,7 +121,7 @@ export default function RecruitmentAnalyticsCaseStudy() {
     <>
       <CaseHero
         project={project}
-        summary="A beginner-friendly recruitment analytics project built on 240 synthetic applications. SQL answers eight hiring questions; a dashboard prototype and Power BI specification show how the results could be monitored."
+        summary="A beginner-friendly recruitment analytics project built on 240 synthetic applications. SQL answers eight hiring questions, and the finished Power BI report shows the results in four KPI cards and two charts."
         meta={[
           {
             label: "Project type",
@@ -136,11 +133,11 @@ export default function RecruitmentAnalyticsCaseStudy() {
           },
           {
             label: "Core tools",
-            value: "SQLite · SQL · Power BI specification · DAX",
+            value: "SQLite · SQL · Power BI Desktop · DAX",
           },
           {
             label: "Project stage",
-            value: "SQL and prototype complete · .pbix pending",
+            value: "Complete · SQL, HTML prototype and Power BI report",
           },
         ]}
       />
@@ -159,11 +156,12 @@ export default function RecruitmentAnalyticsCaseStudy() {
                   </p>
                 </Callout>
                 <p>
-                  The project starts with a synthetic dataset of 240
-                  applications. SQL is used to clean the data, build a small
-                  reporting model and answer eight business questions. The
-                  results then drive an interactive dashboard prototype and a
-                  Power BI implementation specification.
+                  240 synthetic recruitment applications were analysed with
+                  SQL and Power BI. SQL cleans the data, builds a small
+                  reporting model and answers eight business questions. The
+                  results then drive an interactive HTML dashboard prototype and
+                  a finished Power BI report (<code>.pbix</code>), which is
+                  downloadable from this page.
                 </p>
                 <p>
                   The dashboard is designed to help a recruitment manager see
@@ -194,6 +192,23 @@ export default function RecruitmentAnalyticsCaseStudy() {
                     <small>50.6% of screened</small>
                   </div>
                 </div>
+
+                <h3>Reading the 8.8% hiring conversion rate</h3>
+                <p>
+                  In this sample, 240 applications produced 21 hires. That is a
+                  hiring conversion rate of 8.8%, or about one hire for every 11
+                  applications. The rate says how many applications end in a
+                  hire. It does not say whether a hire was good, fast or
+                  costly. It also says nothing about the wider job market.
+                </p>
+                <p>
+                  Read with the funnel, the same 8.8% becomes more useful. Most
+                  applications stop before screening, and most shortlisted
+                  candidates are not interviewed. The rate points to questions a
+                  manager can ask about source quality and interview capacity.
+                  It is not a benchmark, because the data is synthetic and
+                  covers one year.
+                </p>
 
                 <p className="case-note">
                   All figures come from the synthetic demonstration dataset. No
@@ -431,13 +446,13 @@ export default function RecruitmentAnalyticsCaseStudy() {
                   </a>
                 </div>
 
-                <Callout tone="warn" title="Prototype only">
+                <Callout title="HTML prototype, not the Power BI report">
                   <p>
-                    This is an HTML prototype, not a completed Power BI report.
-                    Power BI Desktop was not available on the machine used to
-                    build this project, so no <code>.pbix</code> file is
-                    included. The model, DAX and build steps are documented
-                    separately.
+                    The image above is an HTML prototype built for the website.
+                    It is not the Power BI report. The Power BI report is a
+                    separate <code>.pbix</code> file built in Power BI Desktop.
+                    Its screenshot is shown in the Power BI design section, and
+                    the file is linked in Downloads.
                   </p>
                 </Callout>
               </CaseSection>
@@ -450,6 +465,13 @@ export default function RecruitmentAnalyticsCaseStudy() {
                   the funnel visual. This is enough for a beginner report and
                   keeps the model easy to explain.
                 </p>
+                <div className="analytics-shot">
+                  <CaseShot
+                    src={`${base}/power-bi-dashboard.png`}
+                    alt="Power BI report with four KPI cards, an applications-by-source bar chart and a monthly application trend line."
+                    caption="The .pbix report in Power BI Desktop: four KPI cards, applications by source and applications per month."
+                  />
+                </div>
                 <DataTable
                   caption="Required KPI measures"
                   columns={["KPI", "DAX logic"]}
