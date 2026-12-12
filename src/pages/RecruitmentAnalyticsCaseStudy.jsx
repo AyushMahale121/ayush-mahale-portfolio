@@ -659,6 +659,21 @@ export default function RecruitmentAnalyticsCaseStudy() {
                   </article>
 
                   <article className="download-card">
+                    <span className="download-kicker">Power BI</span>
+                    <h3>Recruitment Analytics report</h3>
+                    <p>Ready-to-open .pbix file with 4 KPI cards, an applications-by-source bar chart and a date trend line.</p>
+                    <div className="download-actions">
+                      <a
+                        className="download-link download-link--primary"
+                        href={`${base}/Recruitment-Analytics.pbix`}
+                        download
+                      >
+                        Download .pbix
+                      </a>
+                    </div>
+                  </article>
+
+                  <article className="download-card">
                     <span className="download-kicker">Documentation</span>
                     <h3>Project documentation</h3>
                     <p>Data dictionary, README and the complete documentation pack.</p>

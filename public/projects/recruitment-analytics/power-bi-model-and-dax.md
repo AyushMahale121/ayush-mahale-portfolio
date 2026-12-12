@@ -2,9 +2,9 @@
 
 **Project:** Recruitment Analytics – SQL & Power BI  
 **Dataset:** 240 synthetic applications  
-**Report status:** Prototype and specification only. No Power BI report was built because Power BI Desktop is not installed on the machine used for this project.
+**Report status:** The `.pbix` report is built from this model and DAX. Download it from the project page (`Recruitment-Analytics.pbix`).
 
-> **Important:** The dashboard on the portfolio is an HTML prototype. It is not a Power BI report, and this project does not claim completed Power BI experience.
+> **Note:** The HTML dashboard on the portfolio is a prototype. The `.pbix` file in the Downloads section is the Power BI report.
 
 ---
 
@@ -311,5 +311,5 @@ Before publishing:
 
 - The dataset is a single flat file. There are no vacancy, cost or offer tables.
 - A single-table model is enough for 240 rows, but a star schema is better for a real data warehouse.
-- The dashboard prototype and the Power BI specification are separate deliverables. A `.pbix` file is not included.
+- The dashboard prototype and the Power BI report are separate deliverables. Both are downloadable from the project page.
 - The model does not include row-level security, incremental refresh or a gateway. Those are out of scope for a beginner portfolio project.
