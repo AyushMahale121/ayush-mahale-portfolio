@@ -670,6 +670,14 @@ export default function RecruitmentAnalyticsCaseStudy() {
                       >
                         Download .pbix
                       </a>
+                      <a
+                        className="download-link"
+                        href={`${base}/power-bi-dashboard.png`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Screenshot
+                      </a>
                     </div>
                   </article>
 
