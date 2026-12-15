@@ -183,7 +183,7 @@ export default function RecruitmentAnalyticsCaseStudy() {
                   </div>
                   <div className="analytics-kpi">
                     <span>Average time to hire</span>
-                    <strong>38.8d</strong>
+                    <strong>38.8 Days</strong>
                     <small>Hired candidates only</small>
                   </div>
                   <div className="analytics-kpi">
